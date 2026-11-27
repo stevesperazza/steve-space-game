@@ -2,6 +2,8 @@ extends Node3D
 
 ## Keyboard-steered ship with a mouse-controlled trailing camera.
 @export var flight_speed: float = 8.0
+@export var acceleration_rate: float = 4.0
+@export var brake_rate: float = 12.0
 @export var mouse_sensitivity: float = 0.0025
 @export var camera_distance: float = 9.0
 @export var camera_height: float = 3.2
@@ -15,6 +17,7 @@ extends Node3D
 var flying := false
 var camera_yaw := 0.0
 var camera_pitch := 0.0
+var current_speed := flight_speed
 
 func set_flying(enabled: bool) -> void:
 	flying = enabled
@@ -54,10 +57,15 @@ func update_flight(delta: float) -> void:
 	if Input.is_key_pressed(KEY_E):
 		strafe += 1.0
 
+	if Input.is_key_pressed(KEY_CTRL):
+		current_speed = move_toward(current_speed, 0.0, brake_rate * delta)
+	else:
+		current_speed = move_toward(current_speed, flight_speed, acceleration_rate * delta)
+
 	var movement := ship.global_basis.z
 	if strafe != 0.0:
 		movement += ship.global_basis.x * strafe
-	ship.global_position += movement.normalized() * flight_speed * delta
+	ship.global_position += movement.normalized() * current_speed * delta
 
 	_update_camera(delta)
 
