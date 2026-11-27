@@ -60,7 +60,7 @@ func _setup_cockpit_window() -> void:
 	window_material.cull_mode = BaseMaterial3D.CULL_DISABLED
 	window_material.albedo_texture = cockpit_viewport.get_texture()
 	window_mesh.material_override = window_material
-	interior.add_child(window_mesh)
+	interior.add_child.call_deferred(window_mesh)
 
 func _process(_delta: float) -> void:
 	if is_instance_valid(cockpit_camera_anchor) and is_instance_valid(cockpit_camera):
