@@ -57,7 +57,11 @@ func update_flight(delta: float) -> void:
 	if Input.is_key_pressed(KEY_E):
 		strafe += 1.0
 
-	var accelerating := Input.is_key_pressed(KEY_Q) or Input.is_key_pressed(KEY_E)
+	var accelerating := (
+		Input.is_key_pressed(KEY_Q)
+		or Input.is_key_pressed(KEY_E)
+		or Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT)
+	)
 	if accelerating and not Input.is_key_pressed(KEY_CTRL):
 		current_speed = move_toward(current_speed, flight_speed, acceleration_rate * delta)
 	else:
