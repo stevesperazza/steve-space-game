@@ -3,26 +3,42 @@ extends CharacterBody3D
 ## Simple first-person controller for the room prototype.
 @export var walk_speed: float = 4.5
 @export var mouse_sensitivity: float = 0.002
+@export var terminal_interaction_distance: float = 2.5
 
 const GRAVITY: float = 9.8
 const LOOK_LIMIT: float = deg_to_rad(85.0)
 
 @onready var head: Node3D = $Head
+@onready var room_camera: Camera3D = $Head/Camera3D
+@onready var space_scene: Node3D = get_node("../SpaceScene")
+@onready var space_camera: Camera3D = get_node("../SpaceScene/SpaceCamera")
+@onready var terminal: Node3D = get_node("../TerminalBody")
 
 var look_captured := true
+var piloting_view := false
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+	space_scene.visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and look_captured:
 		rotate_y(-event.relative.x * mouse_sensitivity)
 		head.rotate_x(-event.relative.y * mouse_sensitivity)
 		head.rotation.x = clampf(head.rotation.x, -LOOK_LIMIT, LOOK_LIMIT)
+	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
+		if piloting_view:
+			_leave_terminal()
+		elif global_position.distance_to(terminal.global_position) <= terminal_interaction_distance:
+			_enter_terminal()
 	elif event.is_action_pressed("ui_cancel"):
 		_toggle_mouse_capture()
 
 func _physics_process(delta: float) -> void:
+	if piloting_view:
+		velocity = Vector3.ZERO
+		return
+
 	var input := Vector2.ZERO
 	if Input.is_key_pressed(KEY_A) or Input.is_key_pressed(KEY_LEFT):
 		input.x -= 1.0
@@ -44,6 +60,16 @@ func _physics_process(delta: float) -> void:
 		velocity.y = 0.0
 
 	move_and_slide()
+
+func _enter_terminal() -> void:
+	piloting_view = true
+	space_scene.visible = true
+	space_camera.make_current()
+
+func _leave_terminal() -> void:
+	piloting_view = false
+	space_scene.visible = false
+	room_camera.make_current()
 
 func _toggle_mouse_capture() -> void:
 	look_captured = not look_captured

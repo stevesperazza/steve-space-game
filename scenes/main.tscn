@@ -1,7 +1,8 @@
-[gd_scene load_steps=15 format=3]
+[gd_scene load_steps=17 format=3]
 
 [ext_resource type="Script" path="res://scripts/player_controller.gd" id="1_player"]
 [ext_resource type="Environment" path="res://scenes/environment.tres" id="2_environment"]
+[ext_resource type="PackedScene" path="res://scenes/space_scene.tscn" id="3_space_scene"]
 
 [sub_resource type="StandardMaterial3D" id="Material_floor"]
 albedo_color = Color(0.19, 0.23, 0.29, 1)
@@ -123,10 +124,13 @@ surface_material_override/0 = SubResource("Terminal_screen_material")
 
 [node name="TerminalText" type="Label3D" parent="."]
 position = Vector3(0, 1.25, -4.90)
-text = "SHIP SYSTEMS // ONLINE\n\nWelcome, crew member.\n\nNavigation: STANDBY\nReactor: NOMINAL\n\n> Awaiting command..."
+text = "SHIP SYSTEMS // ONLINE\n\nWelcome, crew member.\n\nNavigation: STANDBY\nReactor: NOMINAL\n\n> Press E to launch"
 font_size = 32
 pixel_size = 0.0015
 modulate = Color(0.65, 1, 0.78, 1)
+
+[node name="SpaceScene" parent="." instance=ExtResource("3_space_scene")]
+visible = false
 
 [node name="Player" type="CharacterBody3D" parent="."]
 position = Vector3(0, 0.9, 3)
