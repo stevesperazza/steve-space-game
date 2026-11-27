@@ -26,6 +26,7 @@ func _ready() -> void:
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.keycode == KEY_SPACE and not event.echo:
 		camera_control_paused = event.pressed
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if camera_control_paused else (Input.MOUSE_MODE_CAPTURED if look_captured else Input.MOUSE_MODE_VISIBLE)
 		return
 
 	if event is InputEventMouseMotion and look_captured and not camera_control_paused:
@@ -85,4 +86,5 @@ func _leave_terminal() -> void:
 
 func _toggle_mouse_capture() -> void:
 	look_captured = not look_captured
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if look_captured else Input.MOUSE_MODE_VISIBLE
+	if not camera_control_paused:
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if look_captured else Input.MOUSE_MODE_VISIBLE
