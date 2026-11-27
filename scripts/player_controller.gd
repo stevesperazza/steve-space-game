@@ -1,6 +1,6 @@
 extends CharacterBody3D
 
-## Simple first-person controller for the room prototype.
+## First-person room controller and terminal interaction.
 @export var walk_speed: float = 4.5
 @export var mouse_sensitivity: float = 0.002
 @export var terminal_interaction_distance: float = 2.5
@@ -23,9 +23,12 @@ func _ready() -> void:
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventMouseMotion and look_captured:
-		rotate_y(-event.relative.x * mouse_sensitivity)
-		head.rotate_x(-event.relative.y * mouse_sensitivity)
-		head.rotation.x = clampf(head.rotation.x, -LOOK_LIMIT, LOOK_LIMIT)
+		if piloting_view:
+			space_scene.handle_pilot_mouse(event.relative)
+		else:
+			rotate_y(-event.relative.x * mouse_sensitivity)
+			head.rotate_x(-event.relative.y * mouse_sensitivity)
+			head.rotation.x = clampf(head.rotation.x, -LOOK_LIMIT, LOOK_LIMIT)
 	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
 		if piloting_view:
 			_leave_terminal()
@@ -36,7 +39,7 @@ func _unhandled_input(event: InputEvent) -> void:
 
 func _physics_process(delta: float) -> void:
 	if piloting_view:
-		velocity = Vector3.ZERO
+		space_scene.update_flight(delta)
 		return
 
 	var input := Vector2.ZERO
@@ -64,10 +67,12 @@ func _physics_process(delta: float) -> void:
 func _enter_terminal() -> void:
 	piloting_view = true
 	space_scene.visible = true
+	space_scene.set_flying(true)
 	space_camera.make_current()
 
 func _leave_terminal() -> void:
 	piloting_view = false
+	space_scene.set_flying(false)
 	space_scene.visible = false
 	room_camera.make_current()
 
