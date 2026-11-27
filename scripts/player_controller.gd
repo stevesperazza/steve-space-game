@@ -17,13 +17,18 @@ const LOOK_LIMIT: float = deg_to_rad(85.0)
 
 var look_captured := true
 var piloting_view := false
+var camera_control_paused := false
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	space_scene.visible = false
 
 func _unhandled_input(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and look_captured:
+	if event is InputEventKey and event.keycode == KEY_SPACE and not event.echo:
+		camera_control_paused = event.pressed
+		return
+
+	if event is InputEventMouseMotion and look_captured and not camera_control_paused:
 		if piloting_view:
 			space_scene.handle_pilot_mouse(event.relative)
 		else:
