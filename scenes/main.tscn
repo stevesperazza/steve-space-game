@@ -112,18 +112,17 @@ mesh = SubResource("Mesh_side_wall")
 surface_material_override/0 = SubResource("Material_walls")
 
 [node name="TerminalBody" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.1, -5.55)
+position = Vector3(0, 1.1, -5.15)
 mesh = SubResource("Terminal_body_mesh")
 surface_material_override/0 = SubResource("Terminal_body_material")
 
 [node name="TerminalScreen" type="MeshInstance3D" parent="."]
-position = Vector3(0, 1.25, -5.34)
+position = Vector3(0, 1.25, -4.94)
 mesh = SubResource("Terminal_screen_mesh")
 surface_material_override/0 = SubResource("Terminal_screen_material")
 
 [node name="TerminalText" type="Label3D" parent="."]
-position = Vector3(0, 1.25, -5.30)
-rotation = Vector3(0, 3.141593, 0)
+position = Vector3(0, 1.25, -4.90)
 text = "SHIP SYSTEMS // ONLINE\n\nWelcome, crew member.\n\nNavigation: STANDBY\nReactor: NOMINAL\n\n> Awaiting command..."
 font_size = 32
 pixel_size = 0.0015
