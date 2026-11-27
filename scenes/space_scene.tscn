@@ -1,6 +1,4 @@
-[gd_scene load_steps=15 format=3]
-
-[ext_resource type="Script" path="res://scripts/space_flight_controller.gd" id="1_flight"]
+[gd_scene load_steps=12 format=3]
 
 [sub_resource type="Environment" id="SpaceEnvironment"]
 background_mode = 1
@@ -46,9 +44,6 @@ roughness = 1.0
 [sub_resource type="BoxMesh" id="ShipHullMesh"]
 size = Vector3(2.8, 1.55, 3.8)
 
-[sub_resource type="BoxMesh" id="ShipRoofMesh"]
-size = Vector3(2.92, 0.18, 3.92)
-
 [sub_resource type="BoxMesh" id="ShipWindowMesh"]
 size = Vector3(1.7, 0.82, 0.08)
 
@@ -66,7 +61,6 @@ radius = 1.0
 height = 2.0
 
 [node name="SpaceScene" type="Node3D"]
-script = ExtResource("1_flight")
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
 environment = SubResource("SpaceEnvironment")
@@ -89,42 +83,36 @@ light_color = Color(1, 0.72, 0.42, 1)
 light_energy = 3.0
 omni_range = 40.0
 
-[node name="Ship" type="Node3D" parent="."]
-
-[node name="ShipHull" type="MeshInstance3D" parent="Ship"]
+[node name="ShipHull" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0, 0)
 mesh = SubResource("ShipHullMesh")
 material_override = SubResource("HullMaterial")
 
-[node name="ShipRoof" type="MeshInstance3D" parent="Ship"]
-position = Vector3(0, 0.86, 0)
-mesh = SubResource("ShipRoofMesh")
-material_override = SubResource("HullMaterial")
-
-[node name="FrontWindow" type="MeshInstance3D" parent="Ship"]
+[node name="FrontWindow" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0.12, 1.96)
 mesh = SubResource("ShipWindowMesh")
 material_override = SubResource("WindowMaterial")
 
-[node name="EngineLeft" type="MeshInstance3D" parent="Ship"]
+[node name="EngineLeft" type="MeshInstance3D" parent="."]
 position = Vector3(-0.78, -0.05, -2.22)
 rotation = Vector3(1.5708, 0, 0)
 mesh = SubResource("EngineMesh")
 material_override = SubResource("EngineMaterial")
 
-[node name="EngineRight" type="MeshInstance3D" parent="Ship"]
+[node name="EngineRight" type="MeshInstance3D" parent="."]
 position = Vector3(0.78, -0.05, -2.22)
 rotation = Vector3(1.5708, 0, 0)
 mesh = SubResource("EngineMesh")
 material_override = SubResource("EngineMaterial")
 
-[node name="EngineGlowLeft" type="MeshInstance3D" parent="Ship"]
+[node name="EngineGlowLeft" type="MeshInstance3D" parent="."]
 position = Vector3(-0.78, -0.05, -2.67)
 rotation = Vector3(1.5708, 0, 0)
 mesh = SubResource("EngineMesh")
 material_override = SubResource("EngineGlowMaterial")
 scale = Vector3(0.55, 0.28, 0.55)
 
-[node name="EngineGlowRight" type="MeshInstance3D" parent="Ship"]
+[node name="EngineGlowRight" type="MeshInstance3D" parent="."]
 position = Vector3(0.78, -0.05, -2.67)
 rotation = Vector3(1.5708, 0, 0)
 mesh = SubResource("EngineMesh")
@@ -142,10 +130,3 @@ position = Vector3(5, 2.2, -7)
 mesh = SubResource("AsteroidMesh")
 material_override = SubResource("AsteroidMaterial")
 scale = Vector3(0.85, 1.15, 0.9)
-
-[node name="SpaceLabel" type="Label3D" parent="."]
-position = Vector3(-4.8, 3.3, 0)
-text = "WASD: FLY // MOUSE: STEER // E: RETURN"
-font_size = 32
-pixel_size = 0.012
-modulate = Color(0.68, 0.88, 1, 1)
