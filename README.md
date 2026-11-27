@@ -1,6 +1,6 @@
 # Steve Space Game
 
-A small Godot 4 first-person 3D prototype: walk around a square room and look around with the mouse.
+A small Godot 4 first-person 3D prototype: walk around a square room and pilot a ship from the terminal.
 
 ## Run
 
@@ -9,8 +9,19 @@ A small Godot 4 first-person 3D prototype: walk around a square room and look ar
 
 ## Controls
 
+### On foot
+
 - **WASD** or **arrow keys** — move
 - **Mouse** — look around
-- **Esc** — release or recapture the mouse
+- **E** near the terminal — start piloting
 
-The room and its walls have collision, and the player cannot walk through them. This is a deliberately small starting point for building the game incrementally.
+### Flight
+
+- **W / S** — raise / lower pitch
+- **A / D** — yaw left / right
+- **Q / E** — strafe left / right
+- **Z / C** — roll left / right
+- **Mouse** — orbit the camera around the ship
+- **F** — leave the terminal
+
+**Esc** releases or recaptures the mouse. The room and its walls have collision, and the player cannot walk through them.

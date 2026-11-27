@@ -30,11 +30,12 @@ func _unhandled_input(event: InputEvent) -> void:
 			rotate_y(-event.relative.x * mouse_sensitivity)
 			head.rotate_x(-event.relative.y * mouse_sensitivity)
 			head.rotation.x = clampf(head.rotation.x, -LOOK_LIMIT, LOOK_LIMIT)
-	elif event is InputEventKey and event.pressed and not event.echo and event.keycode == KEY_E:
-		if piloting_view:
+	elif event is InputEventKey and event.pressed and not event.echo:
+		if piloting_view and event.keycode == KEY_F:
 			_leave_terminal()
-		elif global_position.distance_to(terminal.global_position) <= terminal_interaction_distance:
-			_enter_terminal()
+		elif not piloting_view and event.keycode == KEY_E:
+			if global_position.distance_to(terminal.global_position) <= terminal_interaction_distance:
+				_enter_terminal()
 	elif event.is_action_pressed("ui_cancel"):
 		_toggle_mouse_capture()
 
