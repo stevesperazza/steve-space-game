@@ -18,10 +18,53 @@ const LOOK_LIMIT: float = deg_to_rad(85.0)
 var look_captured := true
 var piloting_view := false
 var camera_control_paused := false
+var cockpit_viewport: SubViewport
+var cockpit_camera: Camera3D
+var cockpit_camera_anchor: Node3D
 
 func _ready() -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	space_scene.visible = false
+	_setup_cockpit_window()
+
+func _setup_cockpit_window() -> void:
+	var ship: Node3D = space_scene.get_node("Ship")
+	cockpit_camera_anchor = Node3D.new()
+	cockpit_camera_anchor.name = "CockpitCameraAnchor"
+	cockpit_camera_anchor.position = Vector3(0.0, 0.12, 2.1)
+	cockpit_camera_anchor.rotation.y = PI
+	ship.add_child(cockpit_camera_anchor)
+
+	cockpit_viewport = SubViewport.new()
+	cockpit_viewport.name = "CockpitViewport"
+	cockpit_viewport.size = Vector2i(1024, 512)
+	cockpit_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
+	cockpit_viewport.own_world_3d = false
+	space_scene.add_child(cockpit_viewport)
+	cockpit_viewport.world_3d = space_scene.get_world_3d()
+
+	cockpit_camera = Camera3D.new()
+	cockpit_camera.name = "CockpitCamera"
+	cockpit_camera.current = true
+	cockpit_camera.fov = 70.0
+	cockpit_viewport.add_child(cockpit_camera)
+
+	var window_mesh := MeshInstance3D.new()
+	window_mesh.name = "CockpitWindow"
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(1.7, 0.82)
+	window_mesh.mesh = plane
+	window_mesh.position = Vector3(0.0, 1.8, -5.82)
+	var window_material := StandardMaterial3D.new()
+	window_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	window_material.cull_mode = BaseMaterial3D.CULL_DISABLED
+	window_material.albedo_texture = cockpit_viewport.get_texture()
+	window_mesh.material_override = window_material
+	interior.add_child(window_mesh)
+
+func _process(_delta: float) -> void:
+	if is_instance_valid(cockpit_camera_anchor) and is_instance_valid(cockpit_camera):
+		cockpit_camera.global_transform = cockpit_camera_anchor.global_transform
 
 func _unhandled_input(event: InputEvent) -> void:
 	if event is InputEventKey and event.keycode == KEY_SPACE and not event.echo:
