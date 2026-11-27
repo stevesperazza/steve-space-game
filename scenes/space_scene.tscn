@@ -1,4 +1,4 @@
-[gd_scene load_steps=11 format=3]
+[gd_scene load_steps=12 format=3]
 
 [sub_resource type="Environment" id="SpaceEnvironment"]
 background_mode = 1
@@ -56,6 +56,10 @@ height = 0.85
 radius = 1.0
 height = 2.0
 
+[sub_resource type="SphereMesh" id="SunMesh"]
+radius = 1.0
+height = 2.0
+
 [node name="SpaceScene" type="Node3D"]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="."]
@@ -69,7 +73,7 @@ fov = 70.0
 
 [node name="Sun" type="MeshInstance3D" parent="."]
 position = Vector3(-9, 5, -12)
-mesh = SphereMesh.new()
+mesh = SubResource("SunMesh")
 material_override = SubResource("SunMaterial")
 scale = Vector3(3.2, 3.2, 3.2)
 
