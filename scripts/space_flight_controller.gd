@@ -17,7 +17,7 @@ extends Node3D
 var flying := false
 var camera_yaw := 0.0
 var camera_pitch := 0.0
-var current_speed := flight_speed
+var current_speed := 0.0
 
 func set_flying(enabled: bool) -> void:
 	flying = enabled
