@@ -1,4 +1,4 @@
-[gd_scene load_steps=12 format=3]
+[gd_scene load_steps=14 format=3]
 
 [sub_resource type="Environment" id="SpaceEnvironment"]
 background_mode = 1
@@ -44,6 +44,9 @@ roughness = 1.0
 [sub_resource type="BoxMesh" id="ShipHullMesh"]
 size = Vector3(2.8, 1.55, 3.8)
 
+[sub_resource type="BoxMesh" id="ShipRoofMesh"]
+size = Vector3(2.92, 0.18, 3.92)
+
 [sub_resource type="BoxMesh" id="ShipWindowMesh"]
 size = Vector3(1.7, 0.82, 0.08)
 
@@ -86,6 +89,11 @@ omni_range = 40.0
 [node name="ShipHull" type="MeshInstance3D" parent="."]
 position = Vector3(0, 0, 0)
 mesh = SubResource("ShipHullMesh")
+material_override = SubResource("HullMaterial")
+
+[node name="ShipRoof" type="MeshInstance3D" parent="."]
+position = Vector3(0, 0.86, 0)
+mesh = SubResource("ShipRoofMesh")
 material_override = SubResource("HullMaterial")
 
 [node name="FrontWindow" type="MeshInstance3D" parent="."]
