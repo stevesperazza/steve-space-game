@@ -10,9 +10,10 @@ const LOOK_LIMIT: float = deg_to_rad(85.0)
 
 @onready var head: Node3D = $Head
 @onready var room_camera: Camera3D = $Head/Camera3D
-@onready var space_scene: Node3D = get_node("../SpaceScene")
-@onready var space_camera: Camera3D = get_node("../SpaceScene/SpaceCamera")
-@onready var terminal: Node3D = get_node("../TerminalBody")
+@onready var interior: Node3D = get_node("../..")
+@onready var space_scene: Node3D = get_node("../../SpaceScene")
+@onready var space_camera: Camera3D = get_node("../../SpaceScene/SpaceCamera")
+@onready var terminal: Node3D = get_node("../../TerminalBody")
 
 var look_captured := true
 var piloting_view := false

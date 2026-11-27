@@ -54,75 +54,78 @@ size = Vector3(2.05, 1.05, 0.04)
 
 [node name="Room" type="Node3D"]
 
-[node name="WorldEnvironment" type="WorldEnvironment" parent="."]
+[node name="Interior" type="Node3D" parent="."]
+position = Vector3(0, 0, 1000)
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="Interior"]
 environment = ExtResource("2_environment")
 
-[node name="DirectionalLight3D" type="DirectionalLight3D" parent="."]
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="Interior"]
 rotation = Vector3(-0.9, -0.55, 0)
 light_energy = 1.2
 shadow_enabled = true
 
-[node name="Floor" type="StaticBody3D" parent="."]
+[node name="Floor" type="StaticBody3D" parent="Interior"]
 position = Vector3(0, -0.1, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interior/Floor"]
 shape = SubResource("Shape_floor")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Interior/Floor"]
 mesh = SubResource("Mesh_floor")
 surface_material_override/0 = SubResource("Material_floor")
 
-[node name="NorthWall" type="StaticBody3D" parent="."]
+[node name="NorthWall" type="StaticBody3D" parent="Interior"]
 position = Vector3(0, 1.5, -6)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="NorthWall"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interior/NorthWall"]
 shape = SubResource("Shape_long_wall")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="NorthWall"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Interior/NorthWall"]
 mesh = SubResource("Mesh_long_wall")
 surface_material_override/0 = SubResource("Material_walls")
 
-[node name="SouthWall" type="StaticBody3D" parent="."]
+[node name="SouthWall" type="StaticBody3D" parent="Interior"]
 position = Vector3(0, 1.5, 6)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="SouthWall"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interior/SouthWall"]
 shape = SubResource("Shape_long_wall")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="SouthWall"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Interior/SouthWall"]
 mesh = SubResource("Mesh_long_wall")
 surface_material_override/0 = SubResource("Material_walls")
 
-[node name="WestWall" type="StaticBody3D" parent="."]
+[node name="WestWall" type="StaticBody3D" parent="Interior"]
 position = Vector3(-6, 1.5, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="WestWall"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interior/WestWall"]
 shape = SubResource("Shape_side_wall")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="WestWall"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Interior/WestWall"]
 mesh = SubResource("Mesh_side_wall")
 surface_material_override/0 = SubResource("Material_walls")
 
-[node name="EastWall" type="StaticBody3D" parent="."]
+[node name="EastWall" type="StaticBody3D" parent="Interior"]
 position = Vector3(6, 1.5, 0)
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="EastWall"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interior/EastWall"]
 shape = SubResource("Shape_side_wall")
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="EastWall"]
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Interior/EastWall"]
 mesh = SubResource("Mesh_side_wall")
 surface_material_override/0 = SubResource("Material_walls")
 
-[node name="TerminalBody" type="MeshInstance3D" parent="."]
+[node name="TerminalBody" type="MeshInstance3D" parent="Interior"]
 position = Vector3(0, 1.1, -5.15)
 mesh = SubResource("Terminal_body_mesh")
 surface_material_override/0 = SubResource("Terminal_body_material")
 
-[node name="TerminalScreen" type="MeshInstance3D" parent="."]
+[node name="TerminalScreen" type="MeshInstance3D" parent="Interior"]
 position = Vector3(0, 1.25, -4.94)
 mesh = SubResource("Terminal_screen_mesh")
 surface_material_override/0 = SubResource("Terminal_screen_material")
 
-[node name="TerminalText" type="Label3D" parent="."]
+[node name="TerminalText" type="Label3D" parent="Interior"]
 position = Vector3(0, 1.25, -4.90)
 text = "SHIP SYSTEMS // ONLINE\n\nWelcome, crew member.\n\nNavigation: STANDBY\nReactor: NOMINAL\n\n> Press E to launch"
 font_size = 32
@@ -132,16 +135,16 @@ modulate = Color(0.65, 1, 0.78, 1)
 [node name="SpaceScene" parent="." instance=ExtResource("3_space_scene")]
 visible = false
 
-[node name="Player" type="CharacterBody3D" parent="."]
+[node name="Player" type="CharacterBody3D" parent="Interior"]
 position = Vector3(0, 0.9, 3)
 script = ExtResource("1_player")
 
-[node name="CollisionShape3D" type="CollisionShape3D" parent="Player"]
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Interior/Player"]
 shape = SubResource("Shape_player")
 
-[node name="Head" type="Node3D" parent="Player"]
+[node name="Head" type="Node3D" parent="Interior/Player"]
 position = Vector3(0, 0.65, 0)
 
-[node name="Camera3D" type="Camera3D" parent="Player/Head"]
+[node name="Camera3D" type="Camera3D" parent="Interior/Player/Head"]
 current = true
 fov = 75.0
