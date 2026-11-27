@@ -54,7 +54,8 @@ func _setup_cockpit_window() -> void:
 	var plane := PlaneMesh.new()
 	plane.size = Vector2(1.7, 0.82)
 	window_mesh.mesh = plane
-	window_mesh.position = Vector3(0.0, 1.8, -5.82)
+	# Place the viewport window beside the piloting terminal on the forward wall.
+	window_mesh.position = terminal.position + Vector3(2.35, 0.7, -0.67)
 	var window_material := StandardMaterial3D.new()
 	window_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	window_material.cull_mode = BaseMaterial3D.CULL_DISABLED
